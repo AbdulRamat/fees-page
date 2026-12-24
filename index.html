@@ -99,6 +99,30 @@
       margin-bottom: 18px;
     }
 
+    .late-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .late-pill {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -134,6 +158,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .amount-to-pay-box .label {
@@ -142,10 +167,19 @@
       color: #166534;
     }
 
+    .amount-to-pay-box .sub-note {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #b91c1c;
+      margin-top: 2px;
+    }
+
     .amount-to-pay-box .total-amount {
       font-size: 1.35rem;
       font-weight: 800;
       color: #15803d;
+      white-space: nowrap;
     }
 
     /* Fee Items Card */
@@ -226,6 +260,11 @@
       border-radius: 4px;
       margin-left: 6px;
       font-weight: 600;
+    }
+
+    .fee-tag.late {
+      background: #fee2e2;
+      color: #991b1b;
     }
 
     .fee-amount {
@@ -376,18 +415,23 @@
   <main class="container">
     <!-- Payment Summary Card -->
     <section class="summary-card">
+      <div class="late-banner">
+        <span>Includes +&#8358;5,000 Late Registration Fee</span>
+        <span class="late-pill">+5k Late Reg</span>
+      </div>
+
       <div class="summary-grid">
         <div class="summary-item">
           <div class="label">Total Billed</div>
-          <div class="value" id="total-billed">₦63,300</div>
+          <div class="value" id="total-billed">&#8358;63,800</div>
         </div>
         <div class="summary-item">
           <div class="label">Amount Paid</div>
-          <div class="value paid">₦0</div>
+          <div class="value paid">&#8358;0</div>
         </div>
         <div class="summary-item">
           <div class="label">Outstanding Amount</div>
-          <div class="value outstanding" id="outstanding-amount">₦63,300</div>
+          <div class="value outstanding" id="outstanding-amount">&#8358;63,800</div>
         </div>
         <div class="summary-item">
           <div class="label">Payment Status</div>
@@ -396,8 +440,11 @@
       </div>
 
       <div class="amount-to-pay-box">
-        <span class="label">Amount To Pay</span>
-        <span class="total-amount" id="amount-to-pay">₦63,300</span>
+        <div>
+          <span class="label">Amount To Pay</span>
+          <span class="sub-note">Base &#8358;58,800 + &#8358;5,000 late registration</span>
+        </div>
+        <span class="total-amount" id="amount-to-pay">&#8358;63,800</span>
       </div>
     </section>
 
@@ -405,30 +452,30 @@
     <section class="section-card">
       <div class="section-header">
         <h2>Compulsory Fee Items</h2>
-        <span class="count-pill" id="item-count">20 Items</span>
+        <span class="count-pill" id="item-count">21 Items</span>
       </div>
       <ul class="fee-list" id="fee-list"></ul>
     </section>
 
     <!-- Action Buttons -->
     <section class="section-card">
-      <button class="btn btn-primary" onclick="openPayModal()">Proceed to Pay ₦63,300</button>
-      <button class="btn btn-outline" onclick="openInfoModal('Invoice Generated', 'Your payment invoice for ₦63,300 is ready. Complete payment before the portal deadline to avoid late registration penalties.')">Download Invoice</button>
+      <button class="btn btn-primary" onclick="openPayModal()">Proceed to Pay &#8358;63,800</button>
+      <button class="btn btn-outline" onclick="openInfoModal('Invoice Generated', 'Your payment invoice for &#8358;63,800 (including +&#8358;5,000 late registration fee) is ready.')">Download Invoice</button>
       <button class="btn btn-secondary" onclick="openInfoModal('Hostel Request', 'Hostel accommodation requests are processed separately after compulsory fees are cleared.')">Request Hostel Accommodation</button>
     </section>
   </main>
 
   <!-- Floating Buttons -->
   <div class="fab-group">
-    <button class="fab fab-feedback" title="Feedback" onclick="openInfoModal('Feedback', 'Thank you for using the Fees Payment Portal. Submit any complaints through the ICT helpdesk.')">✎</button>
-    <button class="fab fab-chat" title="Support Chat" onclick="openInfoModal('Support', 'Need help with your payment? Contact the Bursary support unit during working hours.')">💬</button>
+    <button class="fab fab-feedback" title="Feedback" onclick="openInfoModal('Feedback', 'Thank you for using the Fees Payment Portal. Submit any complaints through the ICT helpdesk.')">&#9998;</button>
+    <button class="fab fab-chat" title="Support Chat" onclick="openInfoModal('Support', 'Need help with your payment? Contact the Bursary support unit during working hours.')">&#128172;</button>
   </div>
 
   <!-- Confirmation Modal -->
   <div class="modal-overlay" id="modal-overlay">
     <div class="modal">
       <h3 id="modal-title">Confirm Payment</h3>
-      <p id="modal-message">You are about to proceed with a payment of <strong>₦63,300</strong> for 20 compulsory fee items.</p>
+      <p id="modal-message">You are about to proceed with a payment of <strong>&#8358;63,800</strong> (includes +&#8358;5,000 late registration fee).</p>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
         <button class="btn btn-primary" id="modal-confirm-btn" onclick="confirmPayment()">Confirm</button>
@@ -438,26 +485,27 @@
 
   <script>
     const feeItems = [
-      { name: "Tuition Fee", amount: 15000 },
-      { name: "Registration Fee", amount: 5000 },
-      { name: "Examination Fee", amount: 4500 },
-      { name: "Library Fee", amount: 3000 },
-      { name: "ICT / Portal Fee", amount: 4000 },
-      { name: "Medical / Health Fee", amount: 3000 },
-      { name: "Laboratory Fee", amount: 3500 },
-      { name: "Sports / Games Fee", amount: 2000 },
-      { name: "Student Union Dues", amount: 1500 },
-      { name: "Development Levy", amount: 4000 },
-      { name: "Utility / Power Fee", amount: 2500 },
-      { name: "ID Card Fee", amount: 1500 },
-      { name: "Sanitation Fee", amount: 1500 },
-      { name: "Insurance Fee", amount: 2000 },
-      { name: "Faculty Dues", amount: 1500 },
-      { name: "Departmental Dues", amount: 1500 },
-      { name: "Handbook / Manual Fee", amount: 2000 },
-      { name: "Matriculation / Convocation Levy", amount: 2000 },
-      { name: "Security Fee", amount: 2000 },
-      { name: "Bank / Service Charge", amount: 1300 }
+      { name: "Tuition Fee", amount: 10500, late: false },
+      { name: "Registration Fee", amount: 5000, late: false },
+      { name: "Examination Fee", amount: 4500, late: false },
+      { name: "Library Fee", amount: 3000, late: false },
+      { name: "ICT / Portal Fee", amount: 4000, late: false },
+      { name: "Medical / Health Fee", amount: 3000, late: false },
+      { name: "Laboratory Fee", amount: 3500, late: false },
+      { name: "Sports / Games Fee", amount: 2000, late: false },
+      { name: "Student Union Dues", amount: 1500, late: false },
+      { name: "Development Levy", amount: 4000, late: false },
+      { name: "Utility / Power Fee", amount: 2500, late: false },
+      { name: "ID Card Fee", amount: 1500, late: false },
+      { name: "Sanitation Fee", amount: 1500, late: false },
+      { name: "Insurance Fee", amount: 2000, late: false },
+      { name: "Faculty Dues", amount: 1500, late: false },
+      { name: "Departmental Dues", amount: 1500, late: false },
+      { name: "Handbook / Manual Fee", amount: 2000, late: false },
+      { name: "Matriculation / Convocation Levy", amount: 2000, late: false },
+      { name: "Security Fee", amount: 2000, late: false },
+      { name: "Bank / Service Charge", amount: 1300, late: false },
+      { name: "Late Registration Fee", amount: 5000, late: true }
     ];
 
     const listEl = document.getElementById("fee-list");
@@ -467,17 +515,19 @@
       total += item.amount;
       const li = document.createElement("li");
       li.className = "fee-item";
+      const tagClass = item.late ? "fee-tag late" : "fee-tag";
+      const tagLabel = item.late ? "+5k Late Reg" : "Compulsory";
       li.innerHTML = `
         <div class="fee-left">
           <input type="checkbox" checked disabled />
-          <span class="fee-name">${item.name}<span class="fee-tag">Compulsory</span></span>
+          <span class="fee-name">${item.name}<span class="${tagClass}">${tagLabel}</span></span>
         </div>
-        <span class="fee-amount">₦${item.amount.toLocaleString()}</span>
+        <span class="fee-amount">&#8358;${item.amount.toLocaleString()}</span>
       `;
       listEl.appendChild(li);
     });
 
-    const formattedTotal = "₦" + total.toLocaleString();
+    const formattedTotal = "\u20A6" + total.toLocaleString();
     document.getElementById("total-billed").textContent = formattedTotal;
     document.getElementById("outstanding-amount").textContent = formattedTotal;
     document.getElementById("amount-to-pay").textContent = formattedTotal;
@@ -490,7 +540,7 @@
 
     function openPayModal() {
       modalTitle.textContent = "Confirm Payment";
-      modalMessage.innerHTML = `You are about to proceed with a payment of <strong>${formattedTotal}</strong> for ${feeItems.length} compulsory fee items.`;
+      modalMessage.innerHTML = `You are about to proceed with a payment of <strong>${formattedTotal}</strong> (includes +&#8358;5,000 late registration fee).`;
       modalConfirmBtn.style.display = "block";
       overlay.classList.add("active");
     }
@@ -508,7 +558,7 @@
 
     function confirmPayment() {
       modalTitle.textContent = "Redirecting...";
-      modalMessage.innerHTML = `Demo portal: Payment gateway request created for <strong>${formattedTotal}</strong>.`;
+      modalMessage.innerHTML = `Demo portal: Payment gateway request created for <strong>${formattedTotal}</strong> (+&#8358;5,000 late registration).`;
       modalConfirmBtn.style.display = "none";
     }
   </script>
