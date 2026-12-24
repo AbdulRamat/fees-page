@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fees Payment Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #1f2937;
+      min-height: 100vh;
+      padding-bottom: 100px;
+    }
+
+    /* Header */
+    .portal-header {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 60%, #388e3c 100%);
+      color: #ffffff;
+      padding: 28px 20px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal-header::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 24px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .portal-header::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      bottom: -50px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 18px solid rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .header-subtitle {
+      font-size: 0.88rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .badge-session {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 540px;
+      margin: -44px auto 0;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+      margin-bottom: 18px;
+    }
+
+    .late-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .late-pill {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .summary-item .label {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .summary-item .value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .summary-item .value.outstanding {
+      color: #dc2626;
+    }
+
+    .summary-item .value.paid {
+      color: #16a34a;
+    }
+
+    .amount-to-pay-box {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .amount-to-pay-box .label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .amount-to-pay-box .sub-note {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #b91c1c;
+      margin-top: 2px;
+    }
+
+    .amount-to-pay-box .total-amount {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #15803d;
+      white-space: nowrap;
+    }
+
+    /* Fee Items Card */
+    .section-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .section-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .count-pill {
+      background: #e5e7eb;
+      color: #374151;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .fee-list {
+      list-style: none;
+    }
+
+    .fee-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 6px;
+      border-bottom: 1px solid #f3f4f6;
+      gap: 10px;
+    }
+
+    .fee-item:last-child {
+      border-bottom: none;
+    }
+
+    .fee-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .fee-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #15803d;
+      cursor: not-allowed;
+    }
+
+    .fee-name {
+      font-size: 0.9rem;
+      color: #1f2937;
+      font-weight: 500;
+    }
+
+    .fee-tag {
+      font-size: 0.68rem;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .fee-tag.late {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .fee-amount {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    /* Action Buttons */
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: #15803d;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .btn-primary:hover {
+      background: #166534;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #15803d;
+      border: 1.5px solid #15803d;
+      margin-bottom: 10px;
+    }
+
+    .btn-outline:hover {
+      background: #f0fdf4;
+    }
+
+    .btn-secondary {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Floating Buttons */
+    .fab-group {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .fab {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fab-chat {
+      background: #15803d;
+    }
+
+    .fab-feedback {
+      background: #2563eb;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .modal h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .modal p {
+      font-size: 0.92rem;
+      color: #4b5563;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions .btn {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="portal-header">
+    <div class="header-top">
+      <div>
+        <h1 class="header-title">Fees Payment</h1>
+        <p class="header-subtitle">Student Portal &bull; Compulsory Session Charges</p>
+      </div>
+      <span class="badge-session">2025/2026</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Payment Summary Card -->
+    <section class="summary-card">
+      <div class="late-banner">
+        <span>Includes +&#8358;5,000 Late Registration Fee</span>
+        <span class="late-pill">+5k Late Reg</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="label">Total Billed</div>
+          <div class="value" id="total-billed">&#8358;63,800</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">Amount Paid</div>
+          <div class="value paid">&#8358;0</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">Outstanding Amount</div>
+          <div class="value outstanding" id="outstanding-amount">&#8358;63,800</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">Payment Status</div>
+          <div class="value" style="color:#d97706;">Unpaid</div>
+        </div>
+      </div>
+
+      <div class="amount-to-pay-box">
+        <div>
+          <span class="label">Amount To Pay</span>
+          <span class="sub-note">Base &#8358;58,800 + &#8358;5,000 late registration</span>
+        </div>
+        <span class="total-amount" id="amount-to-pay">&#8358;63,800</span>
+      </div>
+    </section>
+
+    <!-- Fee Breakdown List -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2>Compulsory Fee Items</h2>
+        <span class="count-pill" id="item-count">21 Items</span>
+      </div>
+      <ul class="fee-list" id="fee-list"></ul>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="section-card">
+      <button class="btn btn-primary" onclick="openPayModal()">Proceed to Pay &#8358;63,800</button>
+      <button class="btn btn-outline" onclick="openInfoModal('Invoice Generated', 'Your payment invoice for &#8358;63,800 (including +&#8358;5,000 late registration fee) is ready.')">Download Invoice</button>
+      <button class="btn btn-secondary" onclick="openInfoModal('Hostel Request', 'Hostel accommodation requests are processed separately after compulsory fees are cleared.')">Request Hostel Accommodation</button>
+    </section>
+  </main>
+
+  <!-- Floating Buttons -->
+  <div class="fab-group">
+    <button class="fab fab-feedback" title="Feedback" onclick="openInfoModal('Feedback', 'Thank you for using the Fees Payment Portal. Submit any complaints through the ICT helpdesk.')">&#9998;</button>
+    <button class="fab fab-chat" title="Support Chat" onclick="openInfoModal('Support', 'Need help with your payment? Contact the Bursary support unit during working hours.')">&#128172;</button>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3 id="modal-title">Confirm Payment</h3>
+      <p id="modal-message">You are about to proceed with a payment of <strong>&#8358;63,800</strong> (includes +&#8358;5,000 late registration fee).</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm-btn" onclick="confirmPayment()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const feeItems = [
+      { name: "Tuition Fee", amount: 10500, late: false },
+      { name: "Registration Fee", amount: 5000, late: false },
+      { name: "Examination Fee", amount: 4500, late: false },
+      { name: "Library Fee", amount: 3000, late: false },
+      { name: "ICT / Portal Fee", amount: 4000, late: false },
+      { name: "Medical / Health Fee", amount: 3000, late: false },
+      { name: "Laboratory Fee", amount: 3500, late: false },
+      { name: "Sports / Games Fee", amount: 2000, late: false },
+      { name: "Student Union Dues", amount: 1500, late: false },
+      { name: "Development Levy", amount: 4000, late: false },
+      { name: "Utility / Power Fee", amount: 2500, late: false },
+      { name: "ID Card Fee", amount: 1500, late: false },
+      { name: "Sanitation Fee", amount: 1500, late: false },
+      { name: "Insurance Fee", amount: 2000, late: false },
+      { name: "Faculty Dues", amount: 1500, late: false },
+      { name: "Departmental Dues", amount: 1500, late: false },
+      { name: "Handbook / Manual Fee", amount: 2000, late: false },
+      { name: "Matriculation / Convocation Levy", amount: 2000, late: false },
+      { name: "Security Fee", amount: 2000, late: false },
+      { name: "Bank / Service Charge", amount: 1300, late: false },
+      { name: "Late Registration Fee", amount: 5000, late: true }
+    ];
+
+    const listEl = document.getElementById("fee-list");
+    let total = 0;
+
+    feeItems.forEach((item) => {
+      total += item.amount;
+      const li = document.createElement("li");
+      li.className = "fee-item";
+      const tagClass = item.late ? "fee-tag late" : "fee-tag";
+      const tagLabel = item.late ? "+5k Late Reg" : "Compulsory";
+      li.innerHTML = `
+        <div class="fee-left">
+          <input type="checkbox" checked disabled />
+          <span class="fee-name">${item.name}<span class="${tagClass}">${tagLabel}</span></span>
+        </div>
+        <span class="fee-amount">&#8358;${item.amount.toLocaleString()}</span>
+      `;
+      listEl.appendChild(li);
+    });
+
+    const formattedTotal = "\u20A6" + total.toLocaleString();
+    document.getElementById("total-billed").textContent = formattedTotal;
+    document.getElementById("outstanding-amount").textContent = formattedTotal;
+    document.getElementById("amount-to-pay").textContent = formattedTotal;
+    document.getElementById("item-count").textContent = feeItems.length + " Items";
+
+    const overlay = document.getElementById("modal-overlay");
+    const modalTitle = document.getElementById("modal-title");
+    const modalMessage = document.getElementById("modal-message");
+    const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+
+    function openPayModal() {
+      modalTitle.textContent = "Confirm Payment";
+      modalMessage.innerHTML = `You are about to proceed with a payment of <strong>${formattedTotal}</strong> (includes +&#8358;5,000 late registration fee).`;
+      modalConfirmBtn.style.display = "block";
+      overlay.classList.add("active");
+    }
+
+    function openInfoModal(title, message) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalConfirmBtn.style.display = "none";
+      overlay.classList.add("active");
+    }
+
+    function closeModal() {
+      overlay.classList.remove("active");
+    }
+
+    function confirmPayment() {
+      modalTitle.textContent = "Redirecting...";
+      modalMessage.innerHTML = `Demo portal: Payment gateway request created for <strong>${formattedTotal}</strong> (+&#8358;5,000 late registration).`;
+      modalConfirmBtn.style.display = "none";
+    }
+  </script>
+</body>
+</html>
